@@ -7,7 +7,7 @@ public class PlayerForwardMovement : MonoBehaviour
     public float dashDuration = 0.3f;
     public float dashCooldown = 1f;
 
-    private bool isDashing = false;
+    public bool isDashing = false;
     private float dashTimer = 0f;
     private float cooldownTimer = 0f;
     private bool canDash = true;

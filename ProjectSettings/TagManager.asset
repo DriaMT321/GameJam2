@@ -6,6 +6,8 @@ TagManager:
   tags:
   - Body
   - Head
+  - Enemy
+  - PlayerDetector
   layers:
   - Default
   - TransparentFX

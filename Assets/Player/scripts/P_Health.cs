@@ -21,7 +21,7 @@ public class PlayerHealth : MonoBehaviour
     private int currentHealth;
     private bool isInvincible = false;
     private AudioSource audioSource;
-
+    public PlayerForwardMovement isDashing;
     void Start()
     {
         currentHealth = maxHealth;
@@ -36,7 +36,7 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(int damage = 1)
     {
-        if (isInvincible || currentHealth <= 0) return;
+        if (isInvincible || currentHealth <= 0 || isDashing) return;
 
         currentHealth -= damage;
         currentHealth = Mathf.Max(0, currentHealth);
