@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3416319909228179112
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7173895940950932581}
+  - component: {fileID: 708774529664252817}
+  m_Layer: 0
+  m_Name: LightManager2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7173895940950932581
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3416319909228179112}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 250, y: 0, z: 92}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &708774529664252817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3416319909228179112}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26a5130e534f65b4b9590e67aa1db406, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightColorManager
+  song: {fileID: 0}
+  postProcessVolume: {fileID: 0}
+  blueSpectrumGroup: {fileID: 0}
+  whiteSpectrumGroup: {fileID: 0}
+  redSpectrumGroup: {fileID: 0}
+  baseBloomIntensity: 10
+  peakBloomIntensity: 80
+  blueBloomColor: {r: 0, g: 0.019607844, b: 1, a: 1}
+  whiteBloomColor: {r: 1, g: 0, b: 0, a: 1}
+  redBloomColor: {r: 1, g: 0, b: 0.8019366, a: 1}
+  baseSpectrumIntensity: 1
+  peakSpectrumIntensity: 1
+  beatsPerMinute: 100
+  beatsPerMeasure: 4
+  pulseDuration: 1.5
+  breakdownStartMeasure: 58
+  breakdownEndMeasure: 65
+  pulseIntervals:
+  - startMeasure: 4
+    endMeasure: 11
+    mode: 0
+  - startMeasure: 12
+    endMeasure: 20
+    mode: 1
+  - startMeasure: 21
+    endMeasure: 32
+    mode: 0
+  - startMeasure: 33
+    endMeasure: 40
+    mode: 1
+  - startMeasure: 41
+    endMeasure: 53
+    mode: 0
+  - startMeasure: 54
+    endMeasure: 65
+    mode: 1
