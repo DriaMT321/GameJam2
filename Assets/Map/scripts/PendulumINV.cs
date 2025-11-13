@@ -10,25 +10,31 @@ public class MetronomePendulum_INV : MonoBehaviour
     [Tooltip("Ángulo máximo de la oscilación en grados")]
     public float maxAngle = 30f;
 
-    [Tooltip("Número del beat (1 a 4 en compás 4/4)")]
-    [Range(1, 4)]
-    public int beatNumber = 1;
+    [Tooltip("Número de subdivisión (1 a 8 en compás 4/4 con corcheas)")]
+    [Range(1, 8)]
+    public int subdivisionNumber = 1;
 
     private float barDuration;
-    private float beatDuration;
+    private float subdivisionDuration;
     private float timer;
     private bool started = false;
 
     void Start()
     {
-        beatDuration = 60f / bpm;
-        barDuration = beatDuration * 4f; // duración de un compás
+        // Duración de una negra
+        float beatDuration = 60f / bpm;
 
-        // Retraso inicial según el beat (1 = sin retraso)
-        float startDelay = (beatNumber - 1) * beatDuration;
+        // Cada corchea = media negra
+        subdivisionDuration = beatDuration / 2f;
+
+        // Un compás 4/4 tiene 8 corcheas
+        barDuration = subdivisionDuration * 8f;
+
+        // Retraso inicial según la subdivisión (1 = sin retraso)
+        float startDelay = (subdivisionNumber - 1) * subdivisionDuration;
         StartCoroutine(StartAfterDelay(startDelay));
 
-        // Posición inicial: ahora a la DERECHA
+        // Posición inicial: a la DERECHA (inverso del otro)
         transform.localRotation = Quaternion.Euler(0f, 0f, maxAngle);
     }
 

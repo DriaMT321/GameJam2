@@ -8936,7 +8936,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Meta.XR.BuildingBlocks::Meta.XR.BuildingBlocks.BuildingBlock
   blockId: 5817f7c0-f2a5-45f9-a5ca-64264e0166e8
-  instanceId: 7f9158bf-62d6-4f82-88d9-914c589c7c93
+  instanceId: f8cb8873-a220-42a8-9eea-999b63ad5962
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -10879,7 +10879,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Meta.XR.BuildingBlocks::Meta.XR.BuildingBlocks.BuildingBlock
   blockId: 5817f7c0-f2a5-45f9-a5ca-64264e0166e8
-  instanceId: 4299c18a-6759-4436-836e-6b0bc7320825
+  instanceId: 723f78ba-9da7-4de3-bbaa-f21e548b7df8
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -11051,7 +11051,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Meta.XR.BuildingBlocks::Meta.XR.BuildingBlocks.BuildingBlock
   blockId: e47682b9-c270-40b1-b16d-90b627a5ce1b
-  instanceId: a789925b-50ca-45c6-bffd-2c693b44943b
+  instanceId: f6ac0a57-e721-427e-9577-3af47cd38a73
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 

@@ -10,24 +10,30 @@ public class MetronomePendulum_Beat : MonoBehaviour
     [Tooltip("Ángulo máximo de la oscilación en grados")]
     public float maxAngle = 30f;
 
-    [Tooltip("Número del beat (1 a 4 en compás 4/4)")]
-    [Range(1, 4)]
-    public int beatNumber = 1;
+    [Tooltip("Número de subdivisión (1 a 8 en compás 4/4 con corcheas)")]
+    [Range(1, 8)]
+    public int subdivisionNumber = 1;
 
-    [Tooltip("Tiempo que tarda en oscilar completamente (1 compás completo)")]
+    [Tooltip("Duración total de un compás (en segundos)")]
     private float barDuration;
 
-    private float beatDuration;
+    private float subdivisionDuration;
     private float timer;
     private bool started = false;
 
     void Start()
     {
-        beatDuration = 60f / bpm;
-        barDuration = beatDuration * 4f; // duración de un compás
+        // Duración de una negra
+        float beatDuration = 60f / bpm;
 
-        // Calcular retraso inicial según el beat correspondiente
-        float startDelay = (beatNumber - 1) * beatDuration;
+        // Cada corchea dura la mitad de una negra
+        subdivisionDuration = beatDuration / 2f;
+
+        // Un compás 4/4 tiene 8 corcheas
+        barDuration = subdivisionDuration * 8f;
+
+        // Calcular el retraso inicial según la subdivisión seleccionada
+        float startDelay = (subdivisionNumber - 1) * subdivisionDuration;
         StartCoroutine(StartAfterDelay(startDelay));
 
         // Pivote inicial a la izquierda
@@ -46,10 +52,10 @@ public class MetronomePendulum_Beat : MonoBehaviour
 
         timer += Time.deltaTime;
 
-        // Normalizamos el tiempo dentro del compás
+        // Normalizar tiempo dentro del compás
         float normalizedTime = (timer % barDuration) / barDuration;
 
-        // Movimiento seno para la oscilación (1 ciclo completo por compás)
+        // Movimiento senoidal (un ciclo por compás)
         float swing = Mathf.Sin(normalizedTime * Mathf.PI * 2f);
 
         // Aplicar rotación
